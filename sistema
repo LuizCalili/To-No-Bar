@@ -1,0 +1,31 @@
+package sistematnb;
+
+// Importações das classes necessárias
+import sistematnb.memoria.ClienteRepositorioMemoria;
+import sistematnb.ui.LoginClienteFrame;
+import javax.swing.*;
+
+public class App {
+    // O método main é o ponto de partida de qualquer aplicação Java
+    public static void main(String[] args) {
+        
+        // SwingUtilities.invokeLater: É uma boa prática no Java Swing.
+        // Garante que a interface gráfica seja criada e atualizada dentro da 
+        // "Event Dispatch Thread" (a fila de processos visuais), evitando travamentos.
+        SwingUtilities.invokeLater(() -> {
+            
+            // 1. Cria a instância do Repositório (a nossa conexão com o MySQL)
+            // É aqui que o sistema se prepara para falar com o banco de dados.
+            var repo = new sistematnb.memoria.ClienteRepositorioMySQL();
+            
+            // 2. Cria a janela de Login (LoginClienteFrame)
+            // Passamos o 'repo' para dentro dela, para que a tela de login consiga
+            // verificar no banco se o usuário e senha existem.
+            var frame = new LoginClienteFrame(repo);
+            
+            // 3. Torna a janela visível
+            // Sem isso, o programa roda mas a janela não aparece na tela.
+            frame.setVisible(true);
+        });
+    }
+}
